@@ -26,5 +26,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # the artifacts API can lag a moment behind the upload, which makes
+      # deploy-pages report "0 artifacts"; give it a beat before deploying
+      - name: Wait for the artifact to settle
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
