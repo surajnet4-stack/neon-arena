@@ -7,3 +7,4 @@ android/obj/
 *.keystore
 *.jks
 android/assets/www/
+shot-*.png
