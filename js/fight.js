@@ -356,9 +356,9 @@ const FIGHT = {
         // has to be frame-perfect, and a full meter can cancel any hit into super
         if (m.chain && f.hitDone) {
           const want = inp.super && f.meter >= 100 ? "super"
-            : inp.punch ? (inp.down ? "uppercut" : "jab")
+            : inp.punch ? (!f.grounded ? "airP" : inp.down ? "uppercut" : "jab")
             : inp.heavy ? "heavy"
-            : inp.kick ? (inp.down ? "lowkick" : "kick")
+            : inp.kick ? (!f.grounded ? "airK" : inp.down ? "lowkick" : "kick")
             : null;
           if (want) { f.buf = want; f.bufT = 18; }
           if (f.buf && f.animFrame >= anim.hit[0]) {
