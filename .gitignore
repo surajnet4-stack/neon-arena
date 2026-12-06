@@ -1,0 +1,9 @@
+.serve.log
+android/build/
+android/bin/
+android/gen/
+android/obj/
+*.idsig
+*.keystore
+*.jks
+android/assets/www/
