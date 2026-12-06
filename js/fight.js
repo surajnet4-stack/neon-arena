@@ -137,6 +137,7 @@ const FIGHT = {
     f.combo = 0;
     f.comboT = 0;
     f.buf = null;
+    if (f.ai) { f.ai.seq = null; f.ai.attack = ""; f.ai.block = false; f.ai.think = 0; }
     f.grounded = true;
     f.superT = 0;
     f.flash = 0;
@@ -978,7 +979,7 @@ const FIGHT = {
 
 /* Four archetypes; story levels blend between them by chapter, rank and mode. */
 const AI_LEVELS = [
-  { think: 16, attack: 0.28, block: 0.14, super: 0.18, special: 0.06, dash: 0.08, antiAir: 0.05, punish: 0.08, chain: 0.08, spacing: 0.12, name: "ROOKIE" },
+  { think: 18, attack: 0.24, block: 0.16, super: 0.2, special: 0.06, dash: 0.08, antiAir: 0.05, punish: 0.08, chain: 0.08, spacing: 0.12, name: "ROOKIE" },
   { think: 11, attack: 0.48, block: 0.34, super: 0.45, special: 0.2, dash: 0.24, antiAir: 0.2, punish: 0.28, chain: 0.34, spacing: 0.32, name: "CHALLENGER" },
   { think: 7, attack: 0.7, block: 0.55, super: 0.8, special: 0.38, dash: 0.42, antiAir: 0.4, punish: 0.52, chain: 0.6, spacing: 0.5, name: "ELITE" },
   { think: 4, attack: 0.88, block: 0.72, super: 0.95, special: 0.52, dash: 0.56, antiAir: 0.62, punish: 0.76, chain: 0.84, spacing: 0.66, name: "MASTER" },
